@@ -1,0 +1,39 @@
+#!/bin/sh
+
+NAME="js8-bridge"
+SCRIPT="/mnt/js8-bridge.py"
+PIDFILE="/var/run/${NAME}.pid"
+LOGFILE="/tmp/${NAME}.log"
+
+start() {
+    if [ -f "$PIDFILE" ] && kill -0 "$(cat "$PIDFILE")" 2>/dev/null; then
+        echo "$NAME is already running"
+        return 0
+    fi
+    echo "Starting $NAME..."
+    start-stop-daemon -S -b -m -p "$PIDFILE" -x /bin/sh -- -c "exec /usr/bin/python3 -u $SCRIPT > $LOGFILE 2>&1"
+}
+
+stop() {
+    echo "Stopping $NAME..."
+    start-stop-daemon -K -q -p "$PIDFILE"
+    rm -f "$PIDFILE"
+}
+
+case "$1" in
+    start)
+        start
+        ;;
+    stop)
+        stop
+        ;;
+    restart)
+        stop
+        sleep 1
+        start
+        ;;
+    *)
+        echo "Usage: $0 {start|stop|restart}"
+        exit 1
+        ;;
+esac
