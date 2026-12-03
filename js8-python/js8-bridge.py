@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+
+# Copyright 2026 Wyatt Miler
+
 import base64
 import json
 import os
