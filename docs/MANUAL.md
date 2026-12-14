@@ -329,7 +329,8 @@ Knobs. On the main screen the main knob tunes, and VOL and the MFK each turn
 one control of their own list. The two lines over the buttons say which
 control and its value (Settings > Display > INTERFACE > Knob info; with it
 off, or while Hide buttons has hidden them, the value shows on the message
-line, unless Keep knob lines is on).
+line, unless Keep knob lines is on). A filled highlight behind the control name means a turn
+chooses another control. Behind the value, it means a turn adjusts that value.
 - A press of the knob switches it between changing the value and choosing
   the control: while it chooses, a turn goes to the next control on its list
   (the name lit), and the next press changes that one again.
@@ -1950,13 +1951,45 @@ shift row after a band change, the labels in another language.
 
 | Card | Options |
 |---|---|
-| STATION | First-start guide (Start runs the [first-start guide](#first-start-guide) again), callsign (an empty field clears it), QTH locator, Country (the country you operate from, "-" for none, the default; the names in the screen's language, from the Unicode CLDR; the MFK goes down the list to the last one, its lines a little closer together than in a short list, where up to v0.3.13 it stopped scrolling at Suriname, issue #310; the band plan's Auto takes its region when the GPS and the locator do not tell, see [Band plan](#band-plan); the [CB](#cb) app takes its plan until one is chosen there), Band plan (Auto, Region 1, 2 or 3, US Extra, Advanced, General or Technician: see [Band plan](#band-plan)), Weather from (where APP > Weather, its notices and the web Weather page ask the weather for: Auto, the default, where the radio is; Locator, the QTH locator whatever the GPS says; Typed, the Weather place below), Weather place (degrees, "50.85, 4.35" or "34.9S 56.16W", or a locator, typed with the keyboard; typing one sets Weather from to Typed, an empty field clears it and Weather from goes back to Auto; see [Weather](#weather)), Weather units (Metric, the default, or US: °F, mph, inHg, inches and miles in APP > Weather, its notices and the web Weather page, which sets it too; see [Weather](#weather)), Mode from band plan (the knob turned into another band plan segment sets its mode: CW in a CW segment, the band's sideband in a phone segment; SSB and CW only), Independent VFOs (VFO A and VFO B each keep their own band, frequency and mode: a band key moves the VFO you are on only, the VFO key brings the other one's band back, A=B copies everything to the other VFO; off, a band key brings both VFOs of that band, and a VFO tuned into another band leaves the other as it was, see [Band keys](#band-keys)) |
+| STATION | First-start guide (Start runs the [first-start guide](#first-start-guide) again), callsign (an empty field clears it), QTH locator, Country (the country you operate from, "-" for none, the default; the names in the screen's language, from the Unicode CLDR; the MFK goes down the list to the last one, its lines a little closer together than in a short list, where up to v0.3.13 it stopped scrolling at Suriname, issue #310; the band plan's Auto takes its region when the GPS and the locator do not tell, see [Band plan](#band-plan); the [CB](#cb) app takes its plan until one is chosen there), Band plan (Auto, Region 1, 2 or 3, US Extra, Advanced, General or Technician: see [Band plan](#band-plan)), Weather from (where APP > Weather, its notices and the web Weather page ask the weather for: Auto, the default, where the radio is; Locator, the QTH locator whatever the GPS says; Typed, the Weather place below), Weather place (degrees, "50.85, 4.35" or "34.9S 56.16W", or a locator, typed with the keyboard; typing one sets Weather from to Typed, an empty field clears it and Weather from goes back to Auto; see [Weather](#weather)), Units (Per app, the default, Metric or US: the whole radio's distances, speeds and heights, see [Units](#units)), Weather units (Metric, the default, or US: °F, mph, inHg, inches and miles in APP > Weather, its notices and the web Weather page, which sets it too, while Units is Per app; see [Weather](#weather)), Mode from band plan (the knob turned into another band plan segment sets its mode: CW in a CW segment, the band's sideband in a phone segment; SSB and CW only), Independent VFOs (VFO A and VFO B each keep their own band, frequency and mode: a band key moves the VFO you are on only, the VFO key brings the other one's band back, A=B copies everything to the other VFO; off, a band key brings both VFOs of that band, and a VFO tuned into another band leaves the other as it was, see [Band keys](#band-keys)) |
 | DATE / TIME | date, time, time zone, 12-hour clock (the clock at the top right as `1:05:30 PM`, off as `13:05:30`, the default; VISION shows `1:05 PM`, Ops Room's digits the hours 1 to 12 without AM or PM; Field Ops' clock and its QSO times and Walkie Talkie's clock follow it, `1:05 PM`; the logs, FT8 and the other digital modes stay on UTC; #54) |
 | CONTROLS | Freq acceleration, Accel. onset, Charger (Off, On, Shadow), Per band S-meter cal, TX shift of the band the radio is on (see [TX shift](#tx-shift)), Walkie Talkie (see [Walkie Talkie mode](#walkie-talkie-mode)) |
 | TRANSVERTERS | two transverters: from, to, shift in MHz; a shift of 0 is off, the default on both radios (see [Amateur bands only](#amateur-bands-only) and [WR12 receiver](#wr12-receiver-x6200)); TX power limit, W: Off, or 0.1 W up to the radio's top (see [Transverter TX power limit](#transverter-tx-power-limit)) |
 | WR12 RECEIVER | the X6200 only: WR12 on HOST (see [WR12 receiver](#wr12-receiver-x6200)) |
 | TCI SERVER | on/off, Port / Status (the port, "connected" while a client is), Connected from (the address of each client connected), Clients (Operate or Listen only), Ask before TX (on by default) and Allowed with Forget all (see [TCI server](#tci-server)) |
 | TEXT LOG | Keyboard modes (on by default), Size limit (1-100 MB, 10 MB by default): what PSK, Olivia, Contestia, JTTY and RTTY receive and send, on the card (see [Text log of the keyboard modes](#text-log-of-the-keyboard-modes)) |
+
+#### Units
+
+Settings > General > STATION > Units (issues #442, #397) puts the whole radio in metric or in US units, on the X6100
+and the X6200 alike:
+
+- *Per app*, the default: each app as before. APP > Weather follows Weather units, FT8/FT4 its own km or mi (Settings
+  > Display > INTERFACE > FT8/FT4 info), the other apps show kilometres. A radio updated from an earlier version
+  starts on Per app, so nothing it shows changes until Units is set.
+- *Metric* or *US*: every app below in those units, whatever Weather units and FT8/FT4 info say. Those two keep their
+  own choice, which counts again once Units is back on Per app; the web Weather page's Units choice is greyed out
+  meanwhile. The web pages can set Units too (`/api/display`, `units`: 0, 1 or 2).
+
+| What | Metric | US |
+|---|---|---|
+| APP > Weather, its notices, the web Weather page | °C, km/h, hPa, mm, km | °F, mph, inHg, in, mi |
+| FT8/FT4: the list, the "Saved QSO" message, the web FT8 page and the Panel; the speech (km while Units is Per app, as before) | km | mi |
+| JS8: the list, the station's card and line, the conversation, the map, the speech | km | mi |
+| Field Ops: the distance to a reference, the KM or MI column, the map's distance and scale | km, m | mi, ft |
+| Flights: distance, range and its rings, speed, height, climb | km, km/h, m, m/min | mi, mph, ft, ft/min |
+| WSPR's distance column, Propagation's beacons, Winlink's gateways | km | mi |
+
+Units set from the web while an app is open reaches that app within a second or so: WSPR's column (title and
+numbers), Field Ops' list and map and all of Flights change together and in place, the selected row and the map's
+view as they were. Weather redraws itself; the other screens write each distance with its unit and take the new
+choice at their next redraw.
+
+Only what is shown changes. The radio keeps, sends and works with metric values (a distance in km, the range Flights
+asks for, the weather as the services give it, the warnings' limits), each converted once, where it is shown. Bearings,
+tracks, squawks, SNRs and locators stay as they are. A distance under 10 keeps its decimals in either unit; a Flights
+height or climb in feet is on ADS-B's own steps (25 ft, 64 ft/min), so FL370 reads 37000 ft. Not yet in US units: the
+web JS8, Flights and Field Ops pages, and the web FT8 page's line about the station in QSO.
 
 Main knob acceleration. Where: Settings > General > CONTROLS > Freq
 acceleration.
@@ -2511,7 +2544,7 @@ by itself. The 20 MHz and channel 12 and 13 settings in `x6100-wifi.conf` are
 
 | Card | Options |
 |---|---|
-| CLUSTER FILTERS | Modes (CW, SSB, DIG, AM/FM), Bands (160 m to 6 m, 4 m, 2 m, 70 cm), Activity (POTA, SOTA, WWBOTA, HOTA; none lit = all spots) |
+| CLUSTER FILTERS | Modes (CW, SSB, DIG, AM/FM), Bands (160 m to 6 m, 4 m, 2 m, 70 cm), Activity (POTA, SOTA, WWBOTA, HOTA, WWFF; none lit = all spots) |
 | CLUSTER VIEW | Newest first, All bands, Spot snap hold, Spot snap speed |
 | PSK REPORTER | Report decodes (on by default) |
 
@@ -5814,7 +5847,7 @@ waterfall.
 
 - On the radio: modes (CW, SSB, DIG, AM/FM), bands (160 m to 6 m, then
   4 m, 2 m and 70 cm; all on = no filter) and activity (POTA, SOTA, WWBOTA,
-  HOTA, any mix; none lit = all spots). One mode and one band always stay
+  HOTA, WWFF, any mix; none lit = all spots). One mode and one band always stay
   on. A change applies at once. Where: Settings > Cluster > CLUSTER FILTERS.
 - A band filter set up to v0.3.7 keeps its bands: 4 m, 2 m and 70 cm stay
   off in it (their spots were hidden by it before too) until you turn them
@@ -5828,6 +5861,23 @@ waterfall.
   (`LLPL-0001`) are not taken as POTA.
   WWBOTA: the word WWBOTA (or BOTA) or a bunker (`B/G-0070`); HOTA: the word
   HOTA or a HOTA reference (`RO-H0390`).
+- Select WWFF to filter incoming spots by their comment. `WWFF` and `#WWFF`
+  match in either case. A reference alone can match with the designator
+  `IFF`, `KFF`, `DLFF`, `ONFF`, `SPFF`, `VKFF` or `3D2FF`, a dash and
+  four or five digits, as in `ONFF-0123`. For another designator use a
+  separate `WWFF` tag or a label such as `ref=EA8FF-0001`. The labels
+  `REF=`, `REF:`, `WWFF=` and `WWFF:` take the reference directly.
+  Its prefix before `FF` can have one to four letters or digits, including
+  a letter. A three- or four-character prefix must also include a digit.
+- Spaces separate comment words. Tags and references can also be joined
+  with `/`, `+`, comma, semicolon or `&`, as in `POTA/WWFF` or
+  `ONFF-0123/ONFF-0456`. Each part must be a recognized WWFF tag or
+  reference, another Activity name (including `BOTA`), `CW` or `SSB`.
+  Surrounding quotes or brackets and sentence-ending punctuation are
+  accepted. The filter uses the stored comment (up to 47 bytes) and skips
+  the final word when it reaches that limit. It needs no WWFF account and
+  does not verify references against a directory. Configure a callsign
+  alert on the web Cluster page for an optional popup.
 - Besides the cluster, the radio reads the activator spots of pota.app,
   wwbota.org, cqhota.app and llota.app once a minute (WiFi needed) and puts
   them in the same list. A llota.app spot reads `LLOTA LLPL-0123 SSB`, as the
@@ -7385,7 +7435,9 @@ nothing keys it; ESC closes.
   is rounded as below. The choice came from the CX8ANM edition (condoruy).
 - Times are the place's own (its time zone as Open-Meteo gives it), with the
   zone's abbreviation: "Mon 16 15:00 to Tue 17 09:00 CET".
-- Units: Settings > General > STATION > Weather units. *Metric*, the
+- Units: Settings > General > STATION > Weather units, while Units there
+  is Per app; Metric or US there decides instead (see [Units](#units)),
+  and the web page's Units choice waits, greyed out. *Metric*, the
   default: °C, km/h, hPa, mm and km. *US*: °F, mph, inHg, inches and miles,
   rounded as a US forecast has them: whole degrees and mph, the pressure and
   the rain to the hundredth (29.92 inHg, 0.25 in), the visibility to a tenth
@@ -7847,9 +7899,9 @@ The menu has General and six groups:
 | | Digital modes | add, edit and delete the FT8/FT4, JS8, WSPR and FT2 frequencies, and your own for PSK, Olivia and JTTY in the place of their built-in ones; a card shows what the band keys of those three step through, with the band plan ([Frequencies of PSK, Olivia and JTTY](#frequencies-of-psk-olivia-and-jtty)); WSPR band hopping: Hop and each band's Off, RX or RX+TX, set live (see [Band hopping](#band-hopping)) |
 | | Memories | MEM 1-9 slots and the named channel list ([Channels](#channels)), on the frequencies the radio tunes; Opens: the app a channel opens when recalled (RTTY, WeFax, NAVTEX, SSTV) |
 | Operating | Cluster | DX cluster servers, filters and alerts (writes `/mnt/cluster.conf`) |
-| | Field Ops | QRZ Logbook profiles (three callsigns with their API keys, the active one), HOTA key, WWFF key, update the reference lists, download the activation logs |
+| | Field Ops | QRZ Logbook profiles (three callsigns with their API keys, the active one), Upload every QSO ([QRZ Logbook](#qrz-logbook)), [World Radio League](#world-radio-league) automatic upload and history, HOTA key, WWFF key, update the reference lists, download the activation logs |
 | | Wavelog | every logged QSO to your Wavelog: URL, API key, station profile (one, or Automatic by the radio's callsign), connection test, Send now; the live link: Show the radio in Wavelog, Radio name, Tune from Wavelog, the radio's address for Wavelog, Wavelog in the browser (writes `/mnt/field/wavelog.conf`, see [Wavelog](#wavelog) and [live link](#live-link)) |
-| | Winlink | Winlink email over HF with Pat and ARDOP, or Mercury or XARA (both experimental): Enabled, callsign, locator, the Winlink password (write only, and where Pat's is set), the modem, ARDOP's, Mercury's or XARA's bandwidth, the VARA HF licence tick box (XARA's full speed; the radio does not check it), the status and Open the mailbox (Pat's page on port 8080), the radio before a connection, the last connection with what to do next, and the logs as a download (writes `/mnt/winlink.conf`, see [Winlink](#winlink)) |
+| | Winlink | Winlink email over HF with Pat and ARDOP, or Mercury or XARA (both experimental): Enabled, callsign, locator, the Winlink password (write only, and where Pat's is set), the modem, ARDOP's, Mercury's or XARA's bandwidth, Mercury's version (Legacy 1.9.25 or Current 1.9.27), the VARA HF licence tick box (XARA's full speed; the radio does not check it), the status and Open the mailbox (Pat's page on port 8080), the radio before a connection, the last connection with what to do next, and the logs as a download (writes `/mnt/winlink.conf`, see [Winlink](#winlink)) |
 | | GhostNet | GhostNet's nets of the next 7 days in UTC and the radio's own time, the reminder and the nets it is for, the own net, the regional group, the two translation switches, the messages JS8 heard and sent there with their translations, the stations heard, a short guide (writes `/mnt/ghostnet.conf`, see [GhostNet](#ghostnet)) |
 | | CW messages | the MSG > CW messages: add, edit, delete (1-64 characters) |
 | | Macros | the PSK31, Olivia and JTTY macros (add, edit, move up, delete) and the JS8 INFO and STATUS answers (see below) |
@@ -7914,7 +7966,7 @@ the channel with its frequency, the band), and for twenty seconds the status
 line offers Undo, which puts the entry back where it was. QSO logs and
 activation logs cannot be undone and say so, with the advice to export first.
 
-Stored secrets (the QRZ Logbook keys, the HOTA and WWFF keys, the Wavelog
+Stored secrets (the QRZ Logbook and WRL keys, the HOTA and WWFF keys, the Wavelog
 key, the Winlink password) are never sent back to the browser: not shown on
 their page, not in any answer of the radio, not on the Files page. Each row
 says only Set or Not set. A key or password typed in replaces the stored one,
@@ -8078,6 +8130,138 @@ Wavelog follows the radio, and the radio follows a click in Wavelog: two switche
 - Chrome and Edge may ask once whether Wavelog's site may reach devices on your local network: allow it, or a click does nothing. The radio answers the browser's check for this (Private Network Access) for your Wavelog's page alone.
 - Wavelog keeps the last address it was sent: with Tune from Wavelog switched off on the radio it still has it, and the radio refuses its clicks. Wavelog's Hardware Interfaces page (Edit on the radio) clears it there.
 
+## QRZ Logbook
+
+The radio can send each QSO it logs to your QRZ.com logbook by itself, a few
+seconds after the QSO is logged. It is off until you switch it on: web
+configurator, Field Ops, QRZ Logbook, **Upload every QSO**. It needs a
+profile there with its callsign and its Logbook API key, which QRZ.com only
+gives with a paid QRZ.com subscription (XML level or higher).
+
+- What is sent: the QSOs logged on the radio while the switch is on. FT8,
+  FT4, FT2 and JS8 QSOs, the quick log, the phone's logger, the CW log line
+  and Field Ops QSOs. Nothing else, ever: not the QSOs logged before you
+  switched it on, not a log imported from `incoming_log.adi`, not a log
+  copied onto the card. Switching it off drops the QSOs that still wait;
+  switching it on again starts with the next QSO.
+- Where it goes: at QRZ.com a logbook serves one callsign, every character of
+  it, so ON6URE and ON6URE/P are two logbooks with two keys. A QSO goes to
+  the profile whose callsign is exactly the QSO's station callsign. With two
+  profiles of the same callsign the active one takes it. With no such
+  profile the QSO waits: "QRZ: no profile for ON6URE/P, 1 QSO waiting". Add
+  the profile and it goes. A profile with a key and no callsign is not used.
+  The QSO is sent as it is logged; the radio never asks QRZ.com to replace a
+  QSO it has.
+- No network: the QSOs wait on the card, also while the radio is off, and go in the
+  order they were logged once the network is back. The radio tries after
+  each QSO, a little after it starts, and then every 5 minutes, waiting
+  longer after each failed try (up to an hour).
+- Messages: "QRZ: DL1ABC uploaded", "QRZ: 3 QSOs uploaded", "QRZ: DL1ABC was
+  already there", "QRZ: no connection, 2 QSOs waiting". The Field Ops page
+  shows how many wait, the last run's line and the QSOs sent but not
+  confirmed.
+- A QSO QRZ.com refuses (a date outside the logbook's range, a call it does
+  not take) is not sent again: "QRZ: refused DL1ABC", followed by what it
+  was about when the radio can tell ("the date is outside the logbook's
+  range", "the station callsign is not this logbook's"). The text QRZ.com
+  sent is not shown and not kept, on the radio or in its files.
+  The QSO is kept in `field/qrz.failed.adi` (Files). After three refusals in a row
+  for one callsign the radio stops sending for that callsign, because the
+  key is then more likely another logbook's: "QRZ: ON6URE is held after
+  refusals: save its profile again". The QSOs wait until you save the
+  profile on the Field Ops page.
+- A key QRZ.com refuses: "QRZ: key refused for ON6URE". The QSOs wait.
+- Each QSO is sent once at most. QRZ.com answers each QSO: taken, or not
+  taken (a duplicate, a refusal). When that answer does not come back (the
+  connection drops after the QSO was sent, QRZ.com answers with an error
+  page, the radio is switched off during the upload), the radio cannot know
+  whether your logbook has the QSO, and nothing QRZ.com documents lets it
+  find out safely. It does not send the QSO again, since that could put it
+  in your logbook twice. It tells you: "QRZ: DL1ABC was sent but not
+  confirmed, and is not sent again: check your QRZ logbook (web page, Field
+  Ops)". The Field Ops page then lists these QSOs under **Sent, not
+  confirmed**: look each one up at QRZ.com; if it is missing, download
+  `qrz.unconfirmed.adi` there and import it at QRZ.com (or enter the QSO by
+  hand), then press Clear the list. So a QSO can end up not uploaded, and
+  you are told which; it is never uploaded twice by the radio.
+- A QSO that could not be sent at all (no network, no connection to
+  QRZ.com) is not in that list: it waits and goes later.
+- The upload follows the day's log and the activation logs (the Logs page).
+  An FT8, FT4 or FT2 QSO is first written to the radio's own QSO list
+  (worked-before marks) and `ft_log.adi`, and a moment later to the day's
+  log, where its upload is noted with it. If the radio loses power in that
+  moment, the QSO is in `ft_log.adi` and not in the day's log, and it is
+  not uploaded (nor sent to Wavelog).
+- A QSO edited on the Logs page while it waits goes as edited. One deleted
+  there does not go. One whose callsign, date, time or band you correct
+  while it waits is not sent: enter it at QRZ.com. A QSO edited after it was
+  uploaded is not sent again: edit it at QRZ.com too.
+- A QSO logged without a mode waits until the Logs page gives it one. A QSO
+  with a CB callsign is never sent.
+- Upload QRZ on Field Ops' LOG tile and the Wavelog upload work as before
+  and are not tied to this switch. The radio does not check one against
+  the other: a QSO sent to QRZ.com by Upload QRZ and by this switch may be
+  in your logbook twice. Use one of the two for a log.
+- The files: `field/qrz_auto.conf` (the switch), `qrz.outbox`, `qrz.queue`
+  and `qrz.state` (what waits, what was sent). The keys stay in
+  `field/qrz.conf` and go only to `logbook.qrz.com`, over a verified
+  connection.
+
+## World Radio League
+
+On the web configurator's **Field Ops** page, **World Radio League** can send each new radio-logged QSO
+to one of your WRL logbooks. Upload starts switched off, including on an upgrade.
+
+1. In your WRL account open **Integrations → Developer API** and generate a key. WRL shows it once.
+   One key covers the account. Access depends on WRL's permissions for that account, key and source
+   address. A membership restriction or missing scope can prevent writing.
+2. On the radio's local web page enter the key and click **Load logbooks**. The radio checks the account
+   and lists up to 100 logbooks. Loading the list sends no contacts and leaves the current settings in effect.
+3. Check the account and destination. The page selects the WRL default when the list includes it as unlocked.
+   With several books and no default, choose one explicitly. If more books exist, enter the UUID of another.
+   If none is usable, create or unlock one in WRL and reload the list.
+4. Click **Turn on for this logbook**. The radio verifies the account and that WRL reports this specific book
+   as unlocked. Every write includes its ID, even if the default changes later. The key stays on the radio's
+   system partition, outside the web backup. A new card image may require entering it again.
+
+The upload takes a snapshot as the radio saves a QSO in its day or activation log. It sends UTC date and time,
+frequency in MHz, band and the most specific logged mode (including FT4, FT2, JS8 and PSK31). Available reports,
+callsigns, locators, name, QTH, comments and supported activity references also go with it. WRL accepts POTA,
+SOTA, IOTA and WWFF activities. Other programmes remain in the local ADIF. A missing required field, a CB contact
+or a reference WRL rejects goes to the local history for review. Changes in the Logs editor do not change a
+queued snapshot. Deleting the local entry also leaves that snapshot in the queue. Make later corrections in WRL.
+
+Only new day and activation log saves produce upload intent. Existing logs, ADIF imports and worked-before
+records produce none. FT8/FT4/FT2 and JS8 save to SQLite before the day-log write. Power loss in between
+can leave a worked-before record with no WRL upload. The day-log writer records a WRL note before the append
+and a receipt after the QSO reaches disk. A note missing its receipt goes to history for review. If the card
+cannot store even the note, the radio still tries to save the local QSO and reports the missing upload receipt.
+
+**Refresh status** shows the processed queue and upload history, with the original account and logbook IDs.
+A new QSO wakes the background sender. A minute timer checks again after restart and when work waits.
+
+- **Pending** waits on the card. A failed connection before sending backs off from one minute to one hour.
+  Upload runs send up to 12 contacts. WRL documents 60 writes per minute and 5,000 per day, with separate read
+  budgets. A documented rate-limit refusal with a delay in seconds waits at least that long, across new saves and
+  restarts. A missing or malformed delay holds writes for manual review with a one-day minimum. A delay over
+  one day also needs verification and keeps the longer deadline. Clearing the key does not reset a quota wait.
+- A key, access or logbook refusal pauses this destination. After correcting the problem, load the logbooks
+  again, select the same book and turn uploads on. An unchanged account, key and book can resume eligible
+  pending records. Changing any of them, turning off, or forgetting the key retires the old pending records.
+  History retains their original destination for manual reconciliation.
+- **Confirmed** carries WRL's created contact ID. **Duplicate** carries the existing contact ID from WRL.
+  WRL matches the worked call, station callsign, band and a compatible mode within **15 minutes**. SSB, USB and
+  LSB match, as do a parent mode and its submode. Different submodes such as FT4 and JS8 are distinct. WRL
+  checks a contest logbook on its own and other logbooks across the account. Check the matched contact in WRL
+  to compare its time, reports and other fields.
+- **Unconfirmed** can mean the radio restarted at the send boundary, WRL accepted the QSO but its answer
+  was lost, or the reply could not be verified. The reason also identifies missing local receipts. The
+  sender never automatically retries an unconfirmed record. Check the original account and the local log
+  before manually entering a missing QSO. **Rejected** and **Retired** also stay in the history.
+- WRL has its own switch, queue and key. QRZ and Wavelog each follow their own settings. The radio sends
+  WRL individual contacts only. WRL's account limits and matching rules are in its
+  [versioned API guide](https://api.worldradioleague.com/v1/llms.txt).
+
 ## Winlink
 
 Since v0.3.6. [Winlink](https://winlink.org) email over HF from the
@@ -8100,8 +8284,11 @@ Setting it up:
 2. On Operating > Winlink, fill in the Station card and Save:
    - Callsign: your Winlink account. Empty takes the radio's callsign
      (Settings > General) without its portable part: ON6URE for ON6URE/P.
-   - Locator: sent to the gateway, and Pat's gateway list is sorted by the
-     distance from it. Empty takes the radio's QTH.
+   - Enter your six-character Maidenhead locator for Winlink, or leave
+     Locator empty to use the QTH saved in Settings > General. With a
+     four-character or invalid entry, Mail still opens and gateway distances
+     stay unknown. The upgrade keeps your saved entry until you supply
+     the subsquare. You can change other Winlink settings in the meantime.
    - Winlink password: kept on the radio and never shown again; a field left
      empty keeps it, Clear takes it away (also one typed in Pat's own
      Settings). The row says where the password Pat uses is set: "Set" (here),
@@ -8117,7 +8304,8 @@ Setting it up:
      or 2000 Hz. It counts for every connection, also with a gateway that
      Pat's gateway list shows wider: see "The ARDOP bandwidth" below. With
      Mercury chosen, Mercury bandwidth in its place: 500, 2300 (the default)
-     or 2750 Hz. With XARA, XARA bandwidth (500, 2300, the default, or 2750
+     or 2750 Hz, and Mercury version: Legacy, Mercury 1.9.25 (the default),
+     or Current, Mercury 1.9.27 (see [Mercury](#mercury-experimental)). With XARA, XARA bandwidth (500, 2300, the default, or 2750
      Hz) and VARA HF licence, off by default: tick it only if you hold a
      VARA HF licence of your own. The radio does not check it; off, XARA runs
      VARA's free speed levels.
@@ -8488,12 +8676,18 @@ would make the radio transmit, unattended, on whatever frequency it is on. Up
 to v0.3.13 the radio turned the box off each time Pat started and answered no
 call at all.
 
-Pat 1.0.1 (MIT, Martin Hebnes Pedersen LA5NTA) and ardopcf (MIT, Rick Muething,
+Pat 1.1.0 (MIT, Martin Hebnes Pedersen LA5NTA) and ardopcf (MIT, Rick Muething,
 John Wiseman, Peter LaRue) come with the firmware: Pat with small changes (its
 page answers only to the radio's names and never through Tailscale Funnel, no
 calls home, the Winlink page's ARDOP bandwidth as the widest, its log open to
 the radio's lines, a reply with a Winlink form or a text-only template that
 reaches the composer), ardopcf with its audio and PTT through the radio's GUI.
+
+Pat supports serial PACTOR through the port configured in Pat. A profile that
+selects the optional upstream PTB driver cannot start on OpenX. Set `pactor.engine`
+to `serial` in that profile to use a serial modem. Serial PACTOR supports outbound
+connections. Remove an explicit `pactor+ptb` entry from the profile’s `listen` list
+before starting Pat. The supervisor leaves the profile intact for the operator.
 
 ### Mail on the radio
 
@@ -8528,7 +8722,8 @@ web mailbox.
   would put "?". If Pat asks something during a connection while you write,
   its question comes first; the message comes back after the answer, or with
   New.
-- Connect: Pat's gateway list for the modem chosen (Modem on page 2, or the
+- Connect: Pat's gateway list for the modem chosen (the modem row on page
+  4, the Modem button on page 2, or the
   Winlink page: ARDOP, or the VARA HF gateways for Mercury and XARA), the
   nearest first, the ones called from the radio lately on top (`+`, on the
   band chosen). Band goes through the bands; the MFK, the arrows or a touch
@@ -8588,8 +8783,8 @@ web mailbox.
 - Page 2: Winlink On or Off (as the Winlink page's Enabled; Pat and the
   modem start with the radio from then on), Modem, the Winlink password
   (kept on the radio and never shown, as the Winlink page keeps it; Pat
-  starts again with it) and Refresh. Close is on pages 1 and 3; page 3 has
-  Listen (below). The callsign is the
+  starts again with it) and Refresh. Close is on pages 1, 3 and 4; page 3
+  has Listen (below), page 4 the modem row. The callsign is the
   radio's (Settings > General) unless the Winlink page sets another; the
   bandwidths and the VARA HF licence tick are set on the Winlink page.
 - Modem (from v0.3.14; issues #322, #323) goes through the modems on the
@@ -8602,7 +8797,21 @@ web mailbox.
   when XARA cannot take the one set). The gateway list is then that
   modem's, and the Winlink page shows the same choice. With Winlink off the
   choice is kept for when it is turned on. Not during a connection: Pat
-  restarts for it.
+  restarts for it. The radio checks that itself as the press comes, so it
+  also holds for a connection the app has not shown yet: one begun from
+  the web mailbox or a call that came in a moment before, or one still
+  getting ready (Pat checks the Winlink account, switches the modem and
+  tunes the radio before its status says it calls). Then "Modem: a
+  connection is under way: after it", and nothing changes. While the modem
+  changes, Pat begins no connection: a Connect then (from the web mailbox,
+  say) does not call, and Pat's log says "no connection: the radio's modem
+  is being changed"; connect again once the modem is ready.
+- Page 4, the modem row: ARDOP, Mercury and XARA each with its own key,
+  the choice marked `now` when settled, or the target marked `next` during a switch; a
+  modem that is not on this radio is dark, and pressing the chosen one
+  again changes nothing. A press there chooses that one the Modem button's
+  way, with the step through them left out: the same checks, the same
+  status line.
 - Closing the app leaves a connection running, as one from the web mailbox;
   APP > Mail shows it again ("A connection is under way") and Abort ends it.
   The radio still goes back to where it was when that connection ends.
@@ -8664,7 +8873,8 @@ on**, as you would during a connection you made.
   belongs to no connection, so a call that came in just then is not
   answered.
 - Each modem answers its own kind of call only: ARDOP an ARDOP call, Mercury
-  a Mercury 1.9.25 call (VARA HF stations get no answer from it), XARA a VARA
+  a call of the Mercury version chosen, 1.9.25 or 1.9.27 (VARA HF stations get
+  no answer from it), XARA a VARA
   HF call. The other station calls with the modem chosen here.
 - The GUI writes `/run/winlink/listen` each second while it listens, and the
   radio's Pat listens only while that file is fresh (3 s): a GUI that hangs
@@ -8676,9 +8886,12 @@ on**, as you would during a connection you made.
 Winlink, from Rhizomatica's HERMES project: OFDM modes up to 2.25 kHz wide
 (2.75 kHz at its widest bandwidth), faster than ARDOP on a good path, down to
 an MFSK mode for the weakest signals, and a VARA-style connection that Pat
-drives as its VARA HF transport. It comes with the firmware, pinned at version
-1.9.25: `x6x00-mercury` is Mercury with the radio's GUI as its sound card and
-PTT, as ardopcf has.
+drives as its VARA HF transport. It comes with the firmware in two versions,
+one running at a time: Legacy, Mercury 1.9.25 (`x6x00-mercury`, the default,
+the one firmware up to v0.3.14 has), and Current, Mercury 1.9.27
+(`x6x00-mercury-current`, upstream's release, #432). Each is Mercury with the
+radio's GUI as its sound card and PTT, as ardopcf has, with the same settings:
+the same bandwidths, TX level and ports, and none of 1.9.27's encryption.
 
 It is experimental. Two stations connected and exchanged mail through it on a
 PC, each with the radio's own Winlink code and Pat, but it has not been on the
@@ -8688,7 +8901,7 @@ on an X6100, into a dummy load, about one of its four cores, the radio at
 51 % during calls, its receiver never falling behind. The X6100 has no
 temperature sensor to read. Not measured on an X6200 yet. Those figures are
 Mercury 1.9.21's; 1.9.25, which has more modes and listens for calls on two
-MFSK widths, has run on a PC only, not on a radio yet.
+MFSK widths, has run on a PC only, not on a radio yet, and so has 1.9.27.
 
 Choosing it: on Operating > Winlink, the Station card's Modem, Mercury
 (experimental), and its bandwidth, then Save. One modem runs at a time, since
@@ -8697,10 +8910,30 @@ starts and Pat starts again; the same way back to ARDOP. Status says "Running
 as ON6URE" once Pat and Mercury run, and the Connections card's Modem row
 "Mercury on the radio's audio".
 
+Mercury version, on the same card: Legacy, Mercury 1.9.25 (the default), or
+Current, Mercury 1.9.27, then Save. The two do not connect to each other, in
+either direction: choose the one the other station runs. The version is saved on
+its own: a Save that changes it and another setting is refused, nothing saved,
+and says so; put the version back, Save the other changes, then choose the
+version and Save again. With Mercury running, the change restarts Pat and
+Mercury once, and only while no connection is under way: during one, Save says
+"a connection is under way: after it" and nothing changes. When the new version
+does not start, Save says why, and the one before runs again, chosen again. With
+Winlink off or another modem chosen, the choice is kept until Mercury runs.
+Running, in the row, is the version that runs as Mercury itself said when it
+started; when Current is chosen on a radio without it, Legacy runs and Status
+says so. Pat's mailbox, its messages and its settings stay as they are. Nothing
+changes the version by itself, also not for a call. From a shell,
+`x6100-winlink mercury` says the choice and `x6100-winlink mercury legacy` or
+`current` makes it, the same way.
+
 Who answers:
 
-- Only Mercury 1.9.25, the radio's own version. Mercury's versions connect in
-  groups, as its release notes of 1.9.25 give them: 1.9.25 to 1.9.25 only;
+- Only a station of the Mercury version chosen. Mercury 1.9.27 connects to
+  1.9.27 only: it and 1.9.26 or older refuse each other's calls (its release
+  notes; on a PC here, #432). Before it, the versions connect in groups, as
+  the release notes of 1.9.25 give them: 1.9.25 to 1.9.25 (and, by upstream's
+  word, 1.9.26, not tried here);
   1.9.20 to 1.9.24 to one another; 1.9.19 and 1.9.18 each to itself; 1.9.17
   and older to one another. 1.9.25 does not connect to 1.9.24 or older in
   either direction (the notes say nothing yet of versions after 1.9.25), and
@@ -9406,7 +9639,8 @@ than the screen). This browser keeps the choice. At the bottom, the list
 follows the newest once you have scrolled to its end; on top, what you are
 reading stays put while you are scrolled down. The distance is in km or in
 miles as the radio's Settings > Display > INTERFACE > FT8/FT4 info has it
-(mi or Country + mi), and the radio's "Saved QSO" message follows it too.
+(mi or Country + mi), or as its Settings > General > STATION > Units says
+when that is Metric or US; the radio's "Saved QSO" message follows it too.
 The sender's country has its flag in front, the radio's own as on its FT8
 list; a call of no known country has neither.
 Up to v0.3.9 the page showed km only, the radio's message too (issue #227).
@@ -10536,6 +10770,24 @@ web configurator, read the file on a PC.
    start scripts (in U-Boot or the kernel): say so in the report. A start
    whose DATA partition did not mount, or went read-only after card errors,
    has all its lines in that file too, the GUI's included.
+
+#### An X6200 stays dark with the card in
+
+Some X6200s do not start from the card: the LEDs come on, the screen
+stays black and the radio goes off again, while the same radio starts
+Xiegu's firmware with the card out (issue #47). Three affected radios
+reportedly started with the original clock change. The v0.3.15 X6200 SD
+image also stops the boot if the clock fails to indicate lock in time.
+The two changes together started once on the owner's normally booting
+X6200 using a v0.3.14 bench card. An affected radio may still stay dark.
+
+Trying the changed boot loader is optional. Once the official v0.3.15
+X6200 SD image is published, keep your working card and write the image to
+a spare. OTA updates cannot deliver the boot loader. Leave the radio's
+internal storage alone. Compare cold starts on the old and new cards using
+the same power source. In issue #47, report the hardware and base versions,
+power source, and successes and failures for each card. If the new card
+fails, power off and put your known-good card back in.
 
 #### "Settings file damaged, restored from 2026-11-13 14:02"
 

@@ -3463,7 +3463,8 @@ static uint8_t make_country(uint8_t row) {
 
 /* Where APP > Weather, its notices and the web Weather page ask the weather for (meteo.h): where the radio is (its GPS,
  * the phone's, the QTH locator), the QTH locator whatever the GPS says, or the place typed on the row below. Four cells
- * wide, out to the left as the band plan's. Then the units the three show it in: metric, or the US ones (#315) */
+ * wide, out to the left as the band plan's. Then Units, metric or US for the whole radio (#442, #397), and Weather
+ * units, the units the three show it in while Units is Per app (#315) */
 static uint8_t make_weather(uint8_t row) {
     char place[METEO_PLACE_MAX];
 
@@ -3480,6 +3481,8 @@ static uint8_t make_weather(uint8_t row) {
     lv_obj_set_user_data(obj, (void *)(intptr_t)ST_PLACE);
     row++;
 
+    wl_row_label(row, "Units");
+    row_choice(row++, 1, 1, SMALL_4, " Per app \n Metric \n US ", cfg_sm.p_units.get(), int_choice_cb, &cfg_sm.p_units);
     wl_row_label(row, "Weather units");
     row_choice(row++, 1, 1, SMALL_4, " Metric \n US ", cfg_sm.p_meteo_units.get(), int_choice_cb,
                &cfg_sm.p_meteo_units);
@@ -4210,7 +4213,7 @@ static void make_cluster_page() {
         lv_obj_set_width(cf.act[i], SMALL_1 * 2 + SMALL_PAD);
         lv_obj_set_grid_cell(cf.act[i], LV_GRID_ALIGN_START, 3 + i % 2 * 2, 2, LV_GRID_ALIGN_CENTER, row + i / 2, 1);
     }
-    row += 2;
+    row += (CLUSTER_ACT_COUNT + 1) / 2;
 
     obj = wl_label(grid, SF(18), theme_hex(TC_text_dim), 0);
     lv_label_set_text(obj, "For the app, the column and the waterfall. Alerts always show.\n"

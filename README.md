@@ -177,6 +177,8 @@ X6100-Baseband test release (its TESTING.md, with the way back to Xiegu's base).
 | **DX Cluster** | Spots on the waterfall, in a column beside it and in a full app that follows the VFO; filters by mode, band, activity (POTA, SOTA, WWBOTA, HOTA) and the spotter's country (only the spots heard in PA and ON, say), alerts on calls and prefixes, spot snap when turning slowly; fifteen public servers built in, DXFUN by default. One login, a Link switch, and a login of its own if you set one (your call with `-2`, on the web Cluster page) so a logger can use the call at the same time. |
 | **Field Ops** | A second interface for SOTA, POTA, WWBOTA, HOTA, WWFF, TOTA, WCA, MOTA, lighthouse (LH, ARLHS) and LLOTA (lakes and lagoons) activations with big tiles for gloves: the summit or park found from the GPS or the locator, the references of the whole world offline after one Update list with internet, CQ, a log straight to ADIF with the references, self-spots to pota.app, wwbota.org, cqhota.app and the WWFF Spotline (the last two with your own key) and to the DX cluster (the only spot for SOTA, TOTA, WCA, MOTA, LH and LLOTA), QRZ Logbook upload. Tiles on the Air: the 6-character locator square you are in, from the GPS, with the eight around it. |
 | **Wavelog** | Every QSO the radio logs, in every mode, goes to your own [Wavelog](https://github.com/wavelog/wavelog) a few seconds later: a queue on the SD card while there is no network, the station profile chosen by the radio's callsign (DF8MH, DF8MH/P), the result on the display. |
+| **QRZ Logbook** | Switched on, every QSO logged on the radio goes to your QRZ.com logbook a few seconds later, to the logbook of its station callsign: a queue on the SD card while there is no network, each QSO sent once at most, never the log from before or an imported one. Needs a QRZ.com Logbook API key (paid subscription). |
+| **World Radio League** | On the Field Ops web page, choose a verified WRL logbook and opt in to upload each new day or activation QSO. The radio keeps an offline queue and lists uncertain uploads for review. [Setup and upload history](docs/MANUAL.md#world-radio-league) |
 | **Winlink** | Winlink email over HF from the radio alone, no computer and no internet: [Pat](https://getpat.io) is the mail program, its mailbox a web page on a phone or a laptop, and ARDOP the modem, through the radio's own audio, or Mercury (experimental: faster, with the few stations that run it), or XARA (experimental: speaks VARA HF, so the VARA HF gateways answer it; VARA's free speed unless you tick that you hold a VARA HF licence, which the radio does not check). When Pat calls a gateway the radio tunes there in USB-D and keys itself. Turned on in the web configurator, Operating > Winlink, with your callsign, locator and Winlink password; the page shows the radio as Winlink will use it and how each connection went, with what to do next ([manual](docs/MANUAL.md#winlink)). With no phone at hand, APP > Mail reads, writes and sends the same mail on the radio itself, with the touch screen, the MFK or a keyboard ([manual](docs/MANUAL.md#mail-on-the-radio)), and its Listen answers another station's P2P call while you are at the radio ([manual](docs/MANUAL.md#listening-for-p2p-calls)). |
 | **Bands** | A live picture of 160 to 6 m from the cluster and the Reverse Beacon Network, and a test beacon that shows who hears you from your own antenna. |
 | **Propagation** | [Solar data and the band forecast](docs/MANUAL.md#propagation) (N0NBH, kept for when there is no network) on a world map with your QTH, the night and the grey line, and the 18 NCDXF beacons followed through their 3-minute cycle: which you hear, how strong, on which band. |
@@ -457,7 +459,7 @@ src/                     the GUI (x6100_gui): main screen, apps, settings, decod
   ft8/ js8/ wspr/ sstv/ wefax/ navtex/ cw_decoder/ cluster/ field/ qth/
   fonts/ widgets/        LVGL fonts and custom widgets
 third-party/             js8core (JS8Call's modem, GPL-3), wsprd (WSJT-X, GPL-3), cty.dat, the Winlink
-                         modems ardopcf (MIT) and Mercury (GPL-3, with our x6x00-mercury)
+                         modems ardopcf (MIT) and Mercury (GPL-3, with our x6x00-mercury and -current)
 lvgl/ lv_drivers/        LVGL 8.3 (gdyuldin's NEON fork, a submodule) and its drivers
 webserver/               the web configurator (Python, bottle)
 rootfs/                  init scripts, helper scripts (x6100-update, x6100-field, x6100-pota-spots,
@@ -548,6 +550,9 @@ randal007 the PSK and Olivia merge, the Bluetooth scan and
 recovery, the JS8 map, the high-SWR guard and the digital-mode drive level;
 2E0JFS the Black Metal and Total Black themes.
 
+Thanks to kubbur for fixing band selection at shared edges and overlaps and
+preserving the remote station's QTH in the local QSO database (#460).
+
 Pull requests to OpenX6X00: OM0WT (Pavol Calfa, om0wt) the Amber Trey theme
 (#98), independent VFOs, where a band key or a band edge moves the active VFO
 only (#60, #96), the TCI start that gives a browser its control back (#97), the
@@ -583,6 +588,8 @@ stations struck through (#326) and the FT8 page's flags (#335); Daolang239342
 the Chinese (zh_CN) translation's missing texts and its words made one (#356);
 rapierzhang the portrait Walkie's TX frame drawn without shifting the layout,
 and its RX or TX state shown from the first paint (#422).
+
+Dreikor17 contributed the X6200 SD boot loader's gated processor clock change and lock wait (#450).
 
 From their forks: condoruy (Cóndor Tecnológico, the CX8ANM edition) the GUI's
 languages, the hook that passes every text to LVGL through the language and

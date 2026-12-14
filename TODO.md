@@ -1,5 +1,76 @@
 # To do
 
+## Winlink: Mercury Legacy (1.9.25) and Current (1.9.27), the version choice on a radio (#432)
+
+Operating > Winlink's Mercury version and `x6100-winlink mercury legacy|current`: Legacy stays the default; Current is
+upstream's v1.9.27 from its pinned tarball (third-party/mercury-current). Host tests (tools/winlink: winlink_test.py's
+MercuryVersion and MercuryVersionWithTheSupervisor, winlink_web_test.py's MercuryVersion) and both programs with the
+real Pat on stub radios on a PC: each version reached its own and not the other. Nothing has run on a radio.
+
+- **On an X6200 and an X6100, Winlink on, Mercury chosen, a dummy load**: Current saved: one restart of Pat and
+  Mercury, Running "Mercury 1.9.27", Pat's VERSION line in its log 1.9.27; Legacy saved again: 1.9.25 back. Save during
+  a connection: "a connection is under way: after it", nothing changed. The radio's processor and heat with 1.9.27
+  listening and during calls, as measured for 1.9.21, and its TX level into the dummy load against 1.9.25's.
+- **Later**: when Legacy may go, by an explicit decision; Current moved to a later release with UPSTREAM.md's steps.
+
+## Winlink: APP > Mail's Modem during a connection, on a radio
+
+APP > Mail's Modem (`x6100-winlink modem`) is refused while a connection is under way, also one Pat's status does not
+show yet: Pat patch 0013 holds `/run/winlink/session.lock` shared from Connect's start and while a call that came in
+runs, and the command takes it exclusively and keeps it until the Pat it restarts is gone or its wait expires. Host tests
+(tools/winlink: winlink_test.py's ModemChoiceDuringAConnection and ModemChoiceWithTheSupervisor; Pat's
+app/radio_session_test.go), and an amd64 build of the patched Pat under the supervisor on a PC with stand-ins for XARA
+and the GUI's rigctld: Modem pressed during the QSY's 3 s before a call was refused, the same Pat dialed on, and so was
+Modem waiting for the settings file while a Connect or a call began. The exact ARMv7 pair also passed an isolated
+X6200 comparison against main with simulated modem and rig endpoints: both races, incoming calls, the idle restart
+and release of the lock. The installed software and radio state were not changed. The live APP > Mail flow and the
+X6100 have not been tested.
+
+- **On an X6200 and an X6100, Winlink on, a dummy load**: Connect from the web mailbox through VARA HF, with a
+  frequency, to a station that does not answer, and APP > Mail's Modem pressed while the radio tunes:
+  "Modem: a connection is under way: after it", the modem and Pat as they were, the call goes out. With nothing under
+  way: one restart of Pat, the new modem ready as before. A Connect from the web mailbox during that restart: no call,
+  Pat's log says the modem is being changed.
+- **Still open**: Operating > Winlink's Save restarts Pat for a changed setting (the modem among them) also during a
+  connection, which it ends. Next: the page's settings written by the supervisor under the same lock, refused while a
+  connection is under way, and the page showing that.
+
+## World Radio League individual uploads (#64)
+
+Release checks for both X6100 and X6200 include the DATA card's log/receipt writes and SQLite recovery after
+power loss, save latency while the card is busy, boot with Wi-Fi down, and TLS with the installed CA bundle and
+radio clock. Verify a day-log and Field Ops activation save on each model. With an authorized WRL account and
+test logbook, verify account entitlement, logbook discovery and selection, a created contact ID, the existing
+ID on a duplicate, and key rotation with a pending QSO. The host tests use synthetic records and loopback.
+
+## QRZ Logbook: Upload every QSO, on a radio and against QRZ.com (#64)
+
+Web configurator, Field Ops, QRZ Logbook, Upload every QSO: each QSO logged on the radio goes to the QRZ.com logbook
+of its station callsign (rootfs/usr/sbin/x6100-qrz; the upload note of each QSO in src/field/flog.c), once at most.
+Checked with tools/qrz_auto only: the GUI's writer and the helper against a stand-in for QRZ's API on 127.0.0.1 with
+made-up keys, and the PC build's GUI logging QSOs through its own save path (qrz_gui_probe.py). **Not on a radio,
+and no request has gone to QRZ.com.** Open:
+
+- With a real Logbook API key (the reporter of #64 offered to test): what QRZ.com really answers. The helper takes
+  as final only what QRZ's Developer Guide has, with HTTP 200: `RESULT=OK` with one record id as `LOGID`
+  or `LOGIDS` (the guide's table has the first name, its example the second; inserted), `RESULT=FAIL`
+  (not inserted: "already there" when its REASON says duplicate, "key refused" when it names the key, access or
+  subscription, a refused QSO otherwise) and `RESULT=AUTH`. The REASON texts are not in the guide: a wrong key's
+  real answer and a duplicate's real REASON have to be seen once. A wording we do not expect costs a QSO kept in
+  `qrz.failed.adi`, never a second upload. QRZ's REASON is only read for what it means: it is not shown, stored
+  or written anywhere. Whether QRZ.com refuses a QSO it already has (sent by Upload QRZ too) is not in the guide
+  either.
+- How often an answer is really lost on the radio's WiFi: each one is a QSO the operator has to look up (Field
+  Ops page, Sent, not confirmed). If that is too often, the next step is a check with QRZ's FETCH (by call, band,
+  mode and date) before a QSO is listed, once FETCH's answers have been seen with a real key.
+- On both radios: a QSO in FT8, one from the quick log and one in an activation, each on the display as "QRZ: <call>
+  uploaded"; WiFi off for a few QSOs, then on; the radio switched off with QSOs waiting, and during an upload; the
+  helper's time and memory on the radio; the TLS connection (the radio's CA bundle, its clock before NTP); the
+  directory fsync of qrz.queue on the card's FAT.
+- Not done: an FT8 QSO that reached `ft_log.adi` and not the day's log (power lost in between) is not uploaded; a
+  QSO whose call, time or band is corrected while it waits is not sent; one edited after its upload is not sent
+  again.
+
 ## Winlink: confirm gateway cache recovery with the reporter (#439)
 
 Pat patch 0012 passed the host tests, an isolated ARM comparison on the X6200, and a live X6200 test:
@@ -82,6 +153,15 @@ flush and the dark screen's), so some 4 to 8 % of an A7 core by the usual factor
   from the web page and the walkie mode under it; a radio updated with Screen off 3 goes dark at 3 with the rain
   from 2, on FT8 auto too. If the X6100 finds it heavy: a slower rain or fewer columns (the work follows the cells
   the columns move over a second, hardly the pictures a second).
+
+## X6200: card boot with the PLL timeout change (#47, #450)
+
+Three affected X6200s reportedly started with Dreikor17's `0001`. One start with `0001` and the `0002` timeout
+stop was verified on the owner's normally booting X6200 using a v0.3.14 bench card. There is no matched series
+or affected-unit result for the pair. Keep #47 open. After the official v0.3.15 X6200 SD image is published,
+invite affected owners to compare their old card with a spare under the same power conditions. Record hardware
+and base versions, each card's cold starts and any existing console output. A dark start is still possible.
+Return to the known-good card if needed. References #47.
 
 ## X6200: the short pulse at the start of each transmission, register 32 (#53)
 

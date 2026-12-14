@@ -77,6 +77,7 @@
 #include "ft8/worker.h"
 #include "widgets/tune_marker.h"
 #include "widgets/app_waterfall.h"
+#include "units.h"
 
 #define SAMPLE_RATE     (AUDIO_CAPTURE_RATE / AUDIO_DECIM)
 
@@ -260,6 +261,7 @@ static bool row_post(const cell_data_t *cd) {
 }
 
 static void give_list_the_mfk(void) {
+    /* Tiles routes both knobs through the hidden list. LVGL skips it when choosing focus automatically. */
     lv_group_add_obj(keyboard_group, table_view_obj());
     lv_group_focus_obj(table_view_obj());
     lv_group_set_editing(keyboard_group, true);
@@ -466,7 +468,13 @@ static void tile_say(int k) {
     if (!voice_auto_active()) return;
     voice_spell_calls(cd->meta.call_de, call, sizeof(call));
     if (ft8_heard_tag(st, lv_tick_get()) == FT8_TAG_CALLS_YOU) snprintf(what, sizeof(what), "Calling you, ");
-    if (cd->country[0] && cd->dist > 0) snprintf(where, sizeof(where), ", %s, %i km", cd->country, cd->dist);
+    if (cd->country[0] && cd->dist > 0) {
+        /* Units US says miles (#442); Per app says km as up to now, whatever FT8/FT4 info shows */
+        bool miles = units_global() == UNITS_US;
+
+        snprintf(where, sizeof(where), ", %s, %i %s", cd->country,
+                 miles ? (int)(cd->dist * 0.621371f + 0.5f) : cd->dist, miles ? "miles" : "km");
+    }
     else if (cd->country[0]) snprintf(where, sizeof(where), ", %s", cd->country);
     voice_delay_say_text_fmt("%s%s%s, %i d B%s%s%s, %i of %i", what, call,
                              cd->cell_type == CELL_RX_CQ ? ", C Q" : "", cd->meta.local_snr, where,
@@ -1834,8 +1842,8 @@ static buttons_page_t page_5 = {{&button_page_5, &button_log_map, &button_foryou
 
 static void kb_close(void) {
     textarea_window_close();
-    lv_group_add_obj(keyboard_group, table_view_obj());
-    lv_group_set_editing(keyboard_group, true);
+    /* A map or preset picker under the editor keeps the knobs. On app close the spectrum gets them back. */
+    if (dialog.run && !lv_group_get_focused(keyboard_group)) give_list_the_mfk();
     kb_open = false;
     kb_freq = false;
 }
@@ -2398,8 +2406,7 @@ static void construct_cb(lv_obj_t *parent) {
     lv_anim_set_exec_cb(&fade, fade_exec_cb);
     lv_anim_set_ready_cb(&fade, fade_ready_cb);
 
-    lv_group_add_obj(keyboard_group, table_view_obj());
-    lv_group_set_editing(keyboard_group, true);
+    give_list_the_mfk();
 
     load_base();
     hound_on = false;
